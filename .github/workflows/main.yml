@@ -62,11 +62,9 @@ jobs:
           echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" >> ${{ env.ANDROID_HOME }}/licenses/android-sdk-license
           echo "84831b9409646a918e30573bab4c9c91346d8abd" >> ${{ env.ANDROID_HOME }}/licenses/android-sdk-preview-license
 
-          echo "y" | android update sdk --no-ui --all \
-            # android-10：aFileChooser android-17：APP android-21：主程序和libsuperuser
-            --filter platform-tools,android-10,android-17,android-21,build-tools-23.0.3
+          sdkmanager "platforms;android-10" "platforms;android-17" "platforms;android-21" "build-tools;23.0.3"
 
-          echo "y" | sdkmanager "extras;android;m2repository" "extras;google;m2repository"
+          sdkmanager "extras;android;m2repository" "extras;google;m2repository"
 
           sdkmanager --list
           android list target
