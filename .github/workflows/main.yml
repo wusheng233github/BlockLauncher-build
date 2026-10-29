@@ -1,36 +1,123 @@
-# This is a basic workflow to help you get started with Actions
+name: android build
 
-name: CI
-
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+env:
+  ANDROID_HOME: ${{ github.workspace }}/android-sdk
+  ANDROID_NDK: ${{ github.workspace }}/android-ndk-r10e
+  ANT_HOME: ${{ github.workspace }}/apache-ant
+
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+      #- run: cd ${{ github.workspace }}
+      #- uses: actions/checkout@v7
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
+      - name: 安装Java 8
+        uses: actions/setup-java@v6
+        with:
+          distribution: adopt
+          java-version: "8"
 
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
+      - name: 安装Android SDK
         run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+          wget -q https://dl.google.com/android/repository/tools_r25.2.5-linux.zip
+          mkdir ${{ env.ANDROID_HOME }}
+          unzip -q tools_r25.2.5-linux.zip -d ${{ env.ANDROID_HOME }}
+          rm tools_r25.2.5-linux.zip
+
+      - name: 安装Android NDK
+        run: |
+          wget -q https://dl.google.com/android/repository/android-ndk-r10e-linux-x86_64.zip # 老版本
+          unzip -q android-ndk-r10e-linux-x86_64.zip
+          rm android-ndk-r10e-linux-x86_64.zip
+
+      - name: 安装Apache ANT
+        run: |
+          wget -q https://archive.apache.org/dist/ant/binaries/apache-ant-1.10.1-bin.zip
+          unzip -q apache-ant-1.10.1-bin.zip
+          mv apache-ant-1.10.1 ${{ env.ANT_HOME }}
+          rm apache-ant-1.10.1-bin.zip
+
+      - name: 配置Android SDK
+        run: |
+          mkdir ${{ env.ANDROID_HOME }}/licenses
+          echo "8933bad161af4178b1185d1a37fbf41ea5269c55" > ${{ env.ANDROID_HOME }}/licenses/android-sdk-license
+          echo "84831b9409646a918e30573bab4c9c91346d8abd" > ${{ env.ANDROID_HOME }}/licenses/android-sdk-preview-license
+
+          echo "y" | android update sdk --no-ui --all \
+            # android-10：aFileChooser android-17：APP android-21：主程序和libsuperuser
+            --filter platform-tools,android-10,android-17,android-21,build-tools-23.0.3
+
+          echo "y" | sdkmanager "extras;android;m2repository" "extras;google;m2repository"
+
+          sdkmanager --list
+          android list target
+
+      - name: 下载源码
+        uses: actions/checkout@v7
+        with:
+          repository: zhuowei/MCPELauncher
+          ref: f3f15a980f42429c25ac48b6ee6f5c8b39826afd # 最后一个支持0.14的版本
+          path: ./MCPELauncher
+
+      - name: 下载子模块
+        run: |
+          cd ./MCPELauncher
+          git submodule update --init --recursive
+
+      - name: 下载APP源码
+        uses: actions/checkout@v7
+        with:
+          repository: zhuowei/MCPELauncher-app
+          ref: 9b78b78464ad9492b8a82f95f7730d5d782b772f
+          path: ./MCPELauncher-app
+
+      - name: 下载依赖：aFileChooser
+        uses: actions/checkout@v7
+        with:
+          repository: zhuowei/aFileChooser
+          path: ./aFileChooser
+
+      - name: 下载依赖：libsuperuser
+        uses: actions/checkout@v7
+        with:
+          repository: Chainfire/libsuperuser
+          ref: v1.1.0
+          path: ./libsuperuser
+
+      - name: 下载MCPE0.14.3
+        run: |
+          wget -O mcpe0.14.3.apk "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
+          unzip -q mcpe0.14.3.apk "lib/*" -d mcpeapk
+          cp -r mcpeapk/lib/* ./MCPELauncher/jni/
+          rm mcpe0.14.3.apk
+
+      - name: ndk-build
+        run: |
+          cd ./MCPELauncher
+          ndk-build
+
+      - name: 配置android项目
+        run: |
+          cd libsuperuser
+          android update lib-project -p .
+          cd ..
+
+          cd aFileChooser
+          android update lib-project -p .
+          cd ..
+
+          android update project -p MCPELauncher-app
+          android update project -p MCPELauncher、
+
+      # 未完成
+      - name: 构建APP
+        run: |
+          echo 未完成
