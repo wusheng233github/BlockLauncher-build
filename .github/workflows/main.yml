@@ -48,7 +48,9 @@ jobs:
       - name: 配置环境变量
         run: |
           echo "PATH=${{ env.ANDROID_HOME }}/tools:${{ env.ANDROID_HOME }}/tools/bin:${{ env.ANDROID_HOME }}/platform-tools:${{ env.ANDROID_NDK_ROOT }}:${{ env.ANT_HOME }}/bin:$PATH" >> $GITHUB_ENV
-          # 测试
+
+      - name: 测试环境变量
+        run: |
           android list sdk --all
           ant -version
 
