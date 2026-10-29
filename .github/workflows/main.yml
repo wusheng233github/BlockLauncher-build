@@ -103,10 +103,17 @@ jobs:
 
       - name: 下载MCPE0.14.3
         run: |
-          wget -O mcpe0.14.3.apk "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
-          unzip -q mcpe0.14.3.apk "lib/*" -d mcpeapk
-          cp -r mcpeapk/lib/* ./MCPELauncher/jni/
-          rm mcpe0.14.3.apk
+          wget -q "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
+          unzip -q "Minecraft PE 0.14.3.0 v7a.apk" "lib/*" -d mcpearmv7
+          cp -r mcpearmv7/lib/* ./MCPELauncher/jni/
+          rm -r mcpearmv7
+          rm "Minecraft PE 0.14.3.0 v7a.apk"
+
+          wget -q "http://wusheng233.dpdns.org/storage/PE-a0.14.3-2-x86.apk" --no-check-certificate
+          unzip -q "PE-a0.14.3-2-x86.apk" "lib/*" -d mcpex86
+          cp -r mcpex86/lib/* ./MCPELauncher/jni/
+          rm -r mcpex86
+          rm "PE-a0.14.3-2-x86.apk"
 
       - name: 编译MCPELauncher
         run: |
@@ -115,16 +122,10 @@ jobs:
 
       - name: 配置android项目
         run: |
-          cd libsuperuser
-          android update lib-project -p .
-          cd ..
-
-          cd aFileChooser
-          android update lib-project -p .
-          cd ..
-
+          android update lib-project -p libsuperuser
+          android update lib-project -p aFileChooser
           android update project -p MCPELauncher-app
-          android update project -p MCPELauncher、
+          android update project -p MCPELauncher
 
       # 未完成
       - name: 构建APP
