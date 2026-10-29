@@ -103,11 +103,11 @@ jobs:
 
       - name: 下载MCPE0.14.3
         run: |
-          wget -q "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
-          unzip -q "Minecraft PE 0.14.3.0 v7a.apk" "lib/*" -d mcpearmv7
+          wget -q "https://download.floatingtrees.stary.pc.pl/minecraft/bedrock/bedrock/google_play/760140301/full.apk" --no-check-certificate # minecraft wiki
+          unzip -q "full.apk" "lib/*" -d mcpearmv7
           cp -r mcpearmv7/lib/* ./MCPELauncher/jni/
           rm -r mcpearmv7
-          rm "Minecraft PE 0.14.3.0 v7a.apk"
+          rm "full.apk"
 
           wget -q "http://wusheng233.dpdns.org/storage/PE-a0.14.3-2-x86.apk" --no-check-certificate
           unzip -q "PE-a0.14.3-2-x86.apk" "lib/*" -d mcpex86
