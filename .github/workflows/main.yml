@@ -47,7 +47,7 @@ jobs:
 
       - name: 配置PATH变量
         run: |
-          echo "PATH=${{ env.ANDROID_HOME }}/tools:${{ env.ANDROID_HOME }}/tools/bin:${{ env.ANDROID_HOME }}/platform-tools:${{ env.ANDROID_NDK_ROOT }}:${{ env.ANT_HOME }}/bin:$PATH" >> $GITHUB_ENV
+          echo "PATH=${{ env.ANDROID_HOME }}/tools:${{ env.ANDROID_HOME }}/tools/bin:${{ env.ANDROID_HOME }}/platform-tools:${{ env.ANDROID_NDK }}:${{ env.ANT_HOME }}/bin:$PATH" >> $GITHUB_ENV
 
       - name: 测试PATH
         run: |
