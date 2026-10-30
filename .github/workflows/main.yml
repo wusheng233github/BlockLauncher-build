@@ -97,6 +97,8 @@ jobs:
 
       - name: 下载依赖：Android Support Library V7 > CardView
         run: |
+          mkdir ./MCPELauncher/external_libs
+          android create lib-project -t 7 -k android.support.v7.cardview -p ./MCPELauncher/external_libs/cardview
           wget -q -O support_r23.1.1.zip https://dl-ssl.google.com/android/repository/support_r23.1.1.zip
           unzip -q support_r23.1.1.zip "support/v7/cardview/*" ./MCPELauncher/external_libs/cardview
 
