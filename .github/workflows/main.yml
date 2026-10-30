@@ -8,7 +8,7 @@ on:
 
 env:
   ANDROID_HOME: ${{ github.workspace }}/android-sdk
-  ANDROID_NDK: ${{ github.workspace }}/android-ndk-r30
+  ANDROID_NDK: ${{ github.workspace }}/android-ndk-r17c
   ANT_HOME: ${{ github.workspace }}/apache-ant
 
 jobs:
@@ -34,9 +34,9 @@ jobs:
 
       - name: 安装Android NDK
         run: |
-          wget -q -O android-ndk-r30-linux.zip https://dl.google.com/android/repository/android-ndk-r30-linux.zip
-          unzip -q android-ndk-r30-linux.zip
-          rm android-ndk-r30-linux.zip
+          wget -q -O android-ndk-r17c-linux.zip https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
+          unzip -q android-ndk-r17c-linux.zip
+          rm android-ndk-r17c-linux.zip
 
       - name: 安装Apache ANT
         run: |
@@ -102,7 +102,7 @@ jobs:
           android create lib-project -t 1 -k android.support.v7.cardview -p cardview
           cd cardview
           rm -r res src AndroidManifest.xml
-          wget -q -O support_r23.1.1.zip https://dl-ssl.google.com/android/repository/support_r23.1.1.zip
+          wget -q -O support_r23.1.1.zip https://dl.google.com/android/repository/support_r23.1.1.zip
           unzip -q support_r23.1.1.zip "support/v7/cardview/*" -d ./temp
           cp -r temp/support/v7/cardview/* ./
           rm -r temp
