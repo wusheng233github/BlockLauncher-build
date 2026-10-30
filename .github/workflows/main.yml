@@ -8,7 +8,7 @@ on:
 
 env:
   ANDROID_HOME: ${{ github.workspace }}/android-sdk
-  ANDROID_NDK: ${{ github.workspace }}/android-ndk-r10e
+  ANDROID_NDK: ${{ github.workspace }}/android-ndk-r30
   ANT_HOME: ${{ github.workspace }}/apache-ant
 
 jobs:
