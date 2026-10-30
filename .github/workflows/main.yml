@@ -92,18 +92,17 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: zhuowei/aFileChooser
-          sparse-checkout: aFileChooser
+          path: ./aFileChooser
 
       - name: 下载依赖：libsuperuser
         uses: actions/checkout@v7
         with:
           repository: Chainfire/libsuperuser
           ref: v1.1.0
-          sparse-checkout: libsuperuser
+          path: ./libsuperuser
 
       - name: 下载MCPE0.14.3
         run: |
-          tree /home/runner/work/BlockLauncher-build
           wget -q -L "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
           unzip -q "Minecraft PE 0.14.3.0 v7a.apk" "lib/*" -d mcpearmv7
           cp -r mcpearmv7/lib/* ./MCPELauncher/jni/
@@ -126,12 +125,19 @@ jobs:
 
       - name: 配置android项目
         run: |
-          android update lib-project -p libsuperuser
-          android update lib-project -p aFileChooser
+          android update lib-project -p libsuperuser/libsuperuser
+          android update lib-project -p aFileChooser/aFileChooser
           android update project -p MCPELauncher-app
           android update project -p MCPELauncher
 
-      # 未完成
       - name: 构建APP
         run: |
-          echo 未完成
+          cd MCPELauncher-app
+          ant clean debug
+
+      - name: 上传APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: BlockLauncher-debug-apk
+          path: ./MCPELauncher-app/bin/MCPELauncherApp-debug.apk
+          retention-days: 7
