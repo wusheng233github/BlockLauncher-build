@@ -103,7 +103,7 @@ jobs:
 
       - name: 下载MCPE0.14.3
         run: |
-          wget -L "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
+          wget -q -L "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
           unzip -q "Minecraft PE 0.14.3.0 v7a.apk" "lib/*" -d mcpearmv7
           cp -r mcpearmv7/lib/* ./MCPELauncher/jni/
           rm -r mcpearmv7
@@ -112,7 +112,7 @@ jobs:
           # 解析cloudreve
           URL=$(curl -s -X PUT https://pan.moe/api/v3/share/download/bDQ4TQ?path=undefined%2Fundefined | jq -r ".data")
           echo "$URL"
-          wget "$URL" --no-check-certificate
+          wget -q -O "PE-a0.14.3-2-x86.apk" "$URL" --no-check-certificate
           unzip -q "PE-a0.14.3-2-x86.apk" "lib/*" -d mcpex86
           cp -r mcpex86/lib/* ./MCPELauncher/jni/
           rm -r mcpex86
