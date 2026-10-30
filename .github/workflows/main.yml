@@ -8,7 +8,7 @@ on:
 
 env:
   ANDROID_HOME: ${{ github.workspace }}/android-sdk
-  ANDROID_NDK: ${{ github.workspace }}/android-ndk-r17c
+  ANDROID_NDK: ${{ github.workspace }}/android-ndk-r10e
   ANT_HOME: ${{ github.workspace }}/apache-ant
 
 jobs:
@@ -34,9 +34,9 @@ jobs:
 
       - name: 安装Android NDK
         run: |
-          wget -q -O android-ndk-r17c-linux.zip https://dl.google.com/android/repository/android-ndk-r17c-linux-x86_64.zip
-          unzip -q android-ndk-r17c-linux.zip
-          rm android-ndk-r17c-linux.zip
+          wget -q -O android-ndk-r10e-linux.zip https://dl.google.com/android/repository/android-ndk-r10e-linux-x86_64.zip
+          unzip -q android-ndk-r10e-linux.zip
+          rm android-ndk-r10e-linux.zip
 
       - name: 安装Apache ANT
         run: |
