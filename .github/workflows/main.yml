@@ -120,7 +120,7 @@ jobs:
 
       - name: 配置MCPELauncher
         run: |
-          sed -i "/android.library.reference.4=external_libs/xbox_interop/d" project.properties
+          sed -i "/android\.library\.reference\.4=external_libs\/xbox_interop/d" project.properties
 
       - name: 配置android项目
         run: |
