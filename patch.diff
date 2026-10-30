@@ -1,0 +1,125 @@
+--- AndroidManifest.xml	2016-05-24 04:00:18.000000000 +0800
++++ AndroidManifest.xml	2026-10-30 21:16:31.948983600 +0800
+@@ -4,9 +4,22 @@
+     android:versionCode="1"
+     android:versionName="1.0" >
+ 
++    <permission
++        android:name="net.zhuoweizhang.mcpelauncher.ADDON"
++        android:description="@string/permdesc_mcpelauncher_addon"
++        android:label="@string/permlab_mcpelauncher_addon"
++        android:protectionLevel="dangerous" />
++
+     <uses-sdk android:minSdkVersion="9" />
+ 
++    <uses-permission android:name="android.permission.INTERNET" />
++    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
++    <uses-permission android:name="android.permission.VIBRATE" />
++    <uses-permission android:name="android.permission.ACCESS_SUPERUSER" />
++    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
++
+     <application
++        android:name="net.zhuoweizhang.mcpelauncher.BlockLauncher"
+         android:icon="@drawable/ic_launcher"
+         android:label="@string/app_name" >
+         <activity
+@@ -25,6 +38,98 @@
+             </intent-filter>
+         </activity>
+         <activity android:name="net.zhuoweizhang.mcpelauncher.ui.MainMenuOptionsActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.NerdyStuffActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManagePatchesAppActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.AboutAppActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportPatchActivity" >
++            <intent-filter>
++                <action android:name="android.intent.action.VIEW" />
++                <action android:name="net.zhuoweizhang.mcpelauncher.action.IMPORT_PATCH" />
++
++                <category android:name="android.intent.category.DEFAULT" />
++
++                <data android:scheme="file" />
++                <data android:mimeType="*/*" />
++                <data android:host="*" />
++                <data android:pathPattern=".*\\.mod" />
++                <data android:pathPattern=".*\\..*\\.mod" />
++                <data android:pathPattern=".*\\..*\\..*\\.mod" />
++                <data android:pathPattern=".*\\..*\\..*\\..*\\.mod" />
++            </intent-filter>
++        </activity>
++        <activity-alias
++            android:name="net.zhuoweizhang.mcpelauncher.ImportPatchActivity"
++            android:exported="true"
++            android:targetActivity="net.zhuoweizhang.mcpelauncher.api.ImportPatchActivity" />
++        <activity
++            android:name="net.zhuoweizhang.mcpelauncher.ui.NoMinecraftActivity"
++            android:exported="false"
++            android:process=":CrashHandler"
++            android:stateNotNeeded="true" />
++        <activity
++            android:name="net.zhuoweizhang.mcpelauncher.ui.MinecraftNotSupportedActivity"
++            android:exported="false"
++            android:process=":CrashHandler"
++            android:stateNotNeeded="true" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportSkinActivity" >
++            <intent-filter>
++                <action android:name="net.zhuoweizhang.mcpelauncher.action.SET_SKIN" />
++
++                <category android:name="android.intent.category.DEFAULT" />
++
++                <data android:mimeType="image/png" />
++            </intent-filter>
++        </activity>
++        <activity-alias
++            android:name="net.zhuoweizhang.mcpelauncher.ImportSkinActivity"
++            android:exported="true"
++            android:targetActivity="net.zhuoweizhang.mcpelauncher.api.ImportSkinActivity" />
++
++        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportTexturepackActivity" >
++            <intent-filter>
++                <action android:name="net.zhuoweizhang.mcpelauncher.action.SET_TEXTUREPACK" />
++
++                <category android:name="android.intent.category.DEFAULT" />
++
++                <data android:mimeType="*/*" />
++            </intent-filter>
++        </activity>
++        <activity
++            android:name="net.zhuoweizhang.mcpelauncher.api.ImportScriptActivity"
++            android:label="@string/pref_zz_manage_scripts" >
++            <intent-filter>
++                <action android:name="net.zhuoweizhang.mcpelauncher.action.IMPORT_SCRIPT" />
++
++                <category android:name="android.intent.category.DEFAULT" />
++
++                <data android:mimeType="*/*" />
++            </intent-filter>
++            <intent-filter>
++                <action android:name="android.intent.action.VIEW" />
++                <category android:name="android.intent.category.DEFAULT" />
++                <data android:scheme="file" />
++                <data android:mimeType="*/*" />
++                <data android:host="*" />
++                <data android:pathPattern=".*\\.js" />
++                <data android:pathPattern=".*\\..*\\.js" />
++                <data android:pathPattern=".*\\..*\\..*\\.js" />
++                <data android:pathPattern=".*\\..*\\..*\\..*\\.js" />
++            </intent-filter>
++        </activity>
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageAddonsActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageTexturepacksActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageSkinsActivity" />
++        <activity
++            android:name="net.zhuoweizhang.mcpelauncher.ui.ManageScriptsAppActivity"
++            android:label="@string/pref_zz_manage_scripts" >
++        </activity>
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.TexturePacksActivity" android:label="@string/pref_texture_pack"/>
++                <activity android:name="com.ipaulpro.afilechooser.FileChooserActivity" />
++        <activity
++            android:name="net.zhuoweizhang.mcpelauncher.ui.GetSubstrateActivity"
++            android:exported="false"
++            android:process=":CrashHandler"
++            android:stateNotNeeded="true" />
+     </application>
+ 
+ </manifest>
+\ No newline at end of file
