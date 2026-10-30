@@ -27,20 +27,21 @@ jobs:
 
       - name: 安装Android SDK
         run: |
-          wget -q https://dl.google.com/android/repository/tools_r25.2.5-linux.zip
+          wget -q -O tools_r25.2.5-linux.zip "https://dl.google.com/android/repository/tools_r25.2.5-linux.zip"
           mkdir ${{ env.ANDROID_HOME }}
           unzip -q tools_r25.2.5-linux.zip -d ${{ env.ANDROID_HOME }}
           rm tools_r25.2.5-linux.zip
 
       - name: 安装Android NDK
         run: |
-          wget -q https://dl.google.com/android/repository/android-ndk-r10e-linux-x86_64.zip # 老版本
+          # 老版本
+          wget -q -O android-ndk-r10e-linux-x86_64.zip https://dl.google.com/android/repository/android-ndk-r10e-linux-x86_64.zip
           unzip -q android-ndk-r10e-linux-x86_64.zip
           rm android-ndk-r10e-linux-x86_64.zip
 
       - name: 安装Apache ANT
         run: |
-          wget -q https://archive.apache.org/dist/ant/binaries/apache-ant-1.10.1-bin.zip
+          wget -q -O apache-ant-1.10.1-bin.zip https://archive.apache.org/dist/ant/binaries/apache-ant-1.10.1-bin.zip
           unzip -q apache-ant-1.10.1-bin.zip
           mv apache-ant-1.10.1 ${{ env.ANT_HOME }}
           rm apache-ant-1.10.1-bin.zip
@@ -94,9 +95,14 @@ jobs:
           ref: v1.1.0
           path: ./libsuperuser
 
+      - name: 下载依赖：Android Support Library V7 > CardView
+        run: |
+          wget -q -O support_r23.1.1.zip https://dl-ssl.google.com/android/repository/support_r23.1.1.zip
+          unzip -q support_r23.1.1.zip "support/v7/cardview/*" ./MCPELauncher/external_libs/cardview
+
       - name: 下载MCPE0.14.3：armv7
         run: |
-          wget -q -L "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
+          wget -q -L -O "Minecraft PE 0.14.3.0 v7a.apk" "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
           unzip -q "Minecraft PE 0.14.3.0 v7a.apk" "lib/*" -d mcpearmv7
           cp -r mcpearmv7/lib/* ./MCPELauncher/jni/
           rm -r mcpearmv7
