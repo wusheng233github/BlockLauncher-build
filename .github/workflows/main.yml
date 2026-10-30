@@ -17,7 +17,7 @@ jobs:
 
     steps:
       #- run: cd ${{ github.workspace }}
-      #- uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
       - name: 安装Java 8
         uses: actions/setup-java@v6
@@ -127,15 +127,17 @@ jobs:
           rm -r mcpex86
           rm "PE-a0.14.3-2-x86.apk"
 
+      - name: 配置MCPELauncher
+        run: |
+          cd MCPELauncher
+          patch -p0 < ../patch.diff
+          sed -i "/android\.library\.reference\.4=external_libs\/xbox_interop/d" project.properties
+          sed -i "/android\.library=true/d" project.properties
+
       - name: 编译MCPELauncher
         run: |
           cd ./MCPELauncher
           ndk-build
-
-      - name: 配置MCPELauncher
-        run: |
-          sed -i "/android\.library\.reference\.4=external_libs\/xbox_interop/d" MCPELauncher/project.properties
-          sed -i "/android\.library=true/d" MCPELauncher/project.properties
 
       - name: 配置android项目
         run: |
