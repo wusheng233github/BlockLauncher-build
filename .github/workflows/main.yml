@@ -111,7 +111,8 @@ jobs:
 
           # 解析cloudreve
           URL=$(curl -s -X PUT https://pan.moe/api/v3/share/download/bDQ4TQ?path=undefined%2Fundefined | jq -r ".data")
-          wget -q "$URL" --no-check-certificate
+          echo "$URL"
+          wget "$URL" --no-check-certificate
           unzip -q "PE-a0.14.3-2-x86.apk" "lib/*" -d mcpex86
           cp -r mcpex86/lib/* ./MCPELauncher/jni/
           rm -r mcpex86
