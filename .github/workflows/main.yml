@@ -63,7 +63,7 @@ jobs:
           echo "84831b9409646a918e30573bab4c9c91346d8abd" >> ${{ env.ANDROID_HOME }}/licenses/android-sdk-preview-license
 
           # api7: cardview api10: aFileChooser api17: libsuperuser api21: MCPELauncher
-          sdkmanager "platform-tools" "platforms;android-7" "platforms;android-10" "platforms;android-17" "platforms;android-21" "build-tools;36.0.0"
+          sdkmanager "platform-tools" "platforms;android-7" "platforms;android-10" "platforms;android-17" "platforms;android-21" "build-tools;30.0.3"
 
           sdkmanager "extras;android;m2repository" "extras;google;m2repository"
 
