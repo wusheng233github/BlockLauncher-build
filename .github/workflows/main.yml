@@ -62,7 +62,7 @@ jobs:
           echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" >> ${{ env.ANDROID_HOME }}/licenses/android-sdk-license
           echo "84831b9409646a918e30573bab4c9c91346d8abd" >> ${{ env.ANDROID_HOME }}/licenses/android-sdk-preview-license
 
-          sdkmanager "platform-tools" "platforms;android-10" "platforms;android-17" "platforms;android-21" "build-tools;23.0.3"
+          sdkmanager "platform-tools" "platforms;android-10" "platforms;android-17" "platforms;android-21" "build-tools;23.0.3" "extras;android;support"
 
           sdkmanager "extras;android;m2repository" "extras;google;m2repository"
 
@@ -80,13 +80,6 @@ jobs:
         run: |
           cd ./MCPELauncher
           git submodule update --init --recursive
-
-      - name: 下载APP源码
-        uses: actions/checkout@v7
-        with:
-          repository: zhuowei/MCPELauncher-app
-          ref: 9b78b78464ad9492b8a82f95f7730d5d782b772f
-          path: ./MCPELauncher-app
 
       - name: 下载依赖：aFileChooser
         uses: actions/checkout@v7
@@ -125,17 +118,22 @@ jobs:
           cd ./MCPELauncher
           ndk-build
 
+      - name: 配置MCPELauncher
+        run: |
+          sed -i "/android.library.reference.4=external_libs/xbox_interop/d" project.properties
+
       - name: 配置android项目
         run: |
           android update lib-project -p libsuperuser/libsuperuser
           android update lib-project -p aFileChooser/aFileChooser
-          android update project -p MCPELauncher-app
           android update project -p MCPELauncher
 
       - name: 构建APP
         run: |
-          cd MCPELauncher-app
+          tree
+          cd MCPELauncher
           ant clean debug
+          tree
 
       - name: 上传APK
         uses: actions/upload-artifact@v7
