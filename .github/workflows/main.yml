@@ -146,6 +146,7 @@ jobs:
         run: |
           cd MCPELauncher
           ant clean debug
+          tree ./MCPELauncher
 
       - name: 上传APK
         uses: actions/upload-artifact@v7
