@@ -103,6 +103,7 @@ jobs:
 
       - name: 下载MCPE0.14.3
         run: |
+          tree /home/runner/work/BlockLauncher-build
           wget -q -L "https://openlist.endyun.ltd/d/0.14.X/Minecraft%20PE%200.14.3.0%20v7a.apk" --no-check-certificate
           unzip -q "Minecraft PE 0.14.3.0 v7a.apk" "lib/*" -d mcpearmv7
           cp -r mcpearmv7/lib/* ./MCPELauncher/jni/
