@@ -1,6 +1,6 @@
 --- AndroidManifest.xml	2016-05-24 04:00:18.000000000 +0800
-+++ AndroidManifest.xml	2026-10-30 21:16:31.948983600 +0800
-@@ -4,9 +4,22 @@
++++ AndroidManifest.xml	2026-10-30 21:48:49.027173800 +0800
+@@ -4,11 +4,25 @@
      android:versionCode="1"
      android:versionName="1.0" >
  
@@ -21,15 +21,19 @@
      <application
 +        android:name="net.zhuoweizhang.mcpelauncher.BlockLauncher"
          android:icon="@drawable/ic_launcher"
-         android:label="@string/app_name" >
+-        android:label="@string/app_name" >
++        android:label="@string/app_name"
++        android:largeHeap="true" >
          <activity
-@@ -25,6 +38,98 @@
+             android:name="net.zhuoweizhang.mcpelauncher.ui.LauncherActivity"
+             android:configChanges="orientation|keyboardHidden"
+@@ -25,6 +39,98 @@
              </intent-filter>
          </activity>
          <activity android:name="net.zhuoweizhang.mcpelauncher.ui.MainMenuOptionsActivity" />
 +        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.NerdyStuffActivity" />
-+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManagePatchesAppActivity" />
-+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.AboutAppActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManagePatchesActivity" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.AboutActivity" />
 +        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportPatchActivity" >
 +            <intent-filter>
 +                <action android:name="android.intent.action.VIEW" />
@@ -109,7 +113,7 @@
 +        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageTexturepacksActivity" />
 +        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageSkinsActivity" />
 +        <activity
-+            android:name="net.zhuoweizhang.mcpelauncher.ui.ManageScriptsAppActivity"
++            android:name="net.zhuoweizhang.mcpelauncher.ui.ManageScriptsActivity"
 +            android:label="@string/pref_zz_manage_scripts" >
 +        </activity>
 +        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.TexturePacksActivity" android:label="@string/pref_texture_pack"/>
