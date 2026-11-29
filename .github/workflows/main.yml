@@ -19,9 +19,6 @@ jobs:
       #- run: cd ${{ github.workspace }}
       - uses: actions/checkout@v7
 
-      - name: 测试
-        run: curl -i https://cloud.999845.xyz/down.php/61a95ed75dd51d47f37992e55f302bf5.xz
-
       - name: 安装Java 8
         uses: actions/setup-java@v6
         with:
@@ -114,7 +111,7 @@ jobs:
       - name: 下载依赖项
         run: |
           # libminecraftpe.so
-          curl -s https://wusheng233.dpdns.org/storage/so2.tar.xz | tar -xJ -C ./MCPELauncher/jni/
+          curl -s https://cloud.999845.xyz/down.php/61a95ed75dd51d47f37992e55f302bf5.xz | tar -xJ -C ./MCPELauncher/jni/
 
       - name: 配置MCPELauncher
         run: |
